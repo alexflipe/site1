@@ -90,4 +90,66 @@
   </section>
 
 </div>
+
+<section class="card">
+  <h1>Controle Proxmox (VMs e Containers)</h1>
+  <p class="subtitle">Configure no <code>.env</code>: PROXMOX_API_URL, PROXMOX_API_TOKEN e opcional PROXMOX_VERIFY_SSL=false.</p>
+
+  <h2>Adicionar recurso</h2>
+  <form method="post" action="{{ url_for('admin_proxmox_new') }}" class="form proxmox-form-inline">
+    <label>Nome
+      <input type="text" name="name" placeholder="Ex: Web Server">
+    </label>
+
+    <label>Node
+      <input type="text" name="node" placeholder="Ex: pve" required>
+    </label>
+
+    <label>Tipo
+      <select name="type" required>
+        <option value="qemu">VM (qemu)</option>
+        <option value="lxc">Container (lxc)</option>
+      </select>
+    </label>
+
+    <label>VMID/CTID
+      <input type="number" name="vmid" min="1" required>
+    </label>
+
+    <button class="btn-primary">Adicionar</button>
+  </form>
+
+  <h2 style="margin-top: 15px;">Recursos cadastrados</h2>
+  {% if proxmox_targets %}
+    <ul class="buttons-list">
+      {% for target in proxmox_targets %}
+      <li class="buttons-item proxmox-item">
+        <div>
+          <strong>{{ target.name }}</strong>
+          <small>
+            {{ target.type|upper }} | node {{ target.node }} | id {{ target.vmid }}
+            <span class="status-pill status-{{ target.status }}">{{ target.status }}</span>
+          </small>
+        </div>
+
+        <div class="proxmox-actions">
+          <form method="post" action="{{ url_for('admin_proxmox_action', target_id=target.id, action='start') }}">
+            <button class="btn-primary">Ligar</button>
+          </form>
+
+          <form method="post" action="{{ url_for('admin_proxmox_action', target_id=target.id, action='stop') }}">
+            <button class="btn-danger">Desligar</button>
+          </form>
+
+          <form method="post" action="{{ url_for('admin_proxmox_delete', target_id=target.id) }}" onsubmit="return confirm('Remover este recurso?');">
+            <button class="btn-secondary">Remover</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Nenhum recurso Proxmox cadastrado ainda.</p>
+  {% endif %}
+</section>
 {% endblock %}
