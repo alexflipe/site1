@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+<div class="layout-two-columns">
+
+  <!-- Config Home -->
+  <section class="card">
+    <h1>Configuração da Página Inicial</h1>
+
+    <form method="post" action="{{ url_for('update_home') }}" class="form">
+      <label>Título:
+        <input type="text" name="title" value="{{ home.title }}">
+      </label>
+
+      <label>Subtítulo:
+        <input type="text" name="subtitle" value="{{ home.subtitle }}">
+      </label>
+
+      <button class="btn-primary">Salvar</button>
+    </form>
+  </section>
+
+
+  <!-- Botões -->
+  <section class="card">
+    <h1>Botões da Home</h1>
+
+    <a href="{{ url_for('admin_button_new') }}" class="btn-secondary">+ Novo Botão</a>
+    <br><br>
+
+    {% if mode == "new" %}
+    <h2>Novo Botão</h2>
+
+    <form method="post" action="{{ url_for('admin_button_new') }}" class="form">
+      <label>Texto:
+        <input type="text" name="label" required>
+      </label>
+
+      <label>URL:
+        <input type="text" name="url" required>
+      </label>
+
+      <button class="btn-primary">Criar</button>
+      <a href="/admin" class="btn-secondary">Cancelar</a>
+    </form>
+    {% endif %}
+
+
+    {% if mode == "edit" %}
+    <h2>Editando Botão</h2>
+
+    <form method="post" action="{{ url_for('admin_button_edit', bid=editing_button.id) }}" class="form">
+      <label>Texto:
+        <input type="text" name="label" value="{{ editing_button.label }}" required>
+      </label>
+
+      <label>URL:
+        <input type="text" name="url" value="{{ editing_button.url }}" required>
+      </label>
+
+      <button class="btn-primary">Salvar</button>
+      <a href="/admin" class="btn-secondary">Cancelar</a>
+    </form>
+    {% endif %}
+
+
+    <h2>Botões Existentes</h2>
+
+    <ul class="buttons-list">
+      {% for b in home.buttons %}
+      <li class="buttons-item">
+        <div>
+          <strong>{{ b.label }}</strong><br>
+          <small>{{ b.url }}</small>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <a href="{{ url_for('admin_button_edit', bid=b.id) }}" class="btn-secondary">Editar</a>
+
+          <form method="post" action="{{ url_for('admin_button_delete', bid=b.id) }}"
+            onsubmit="return confirm('Excluir?');">
+            <button class="btn-danger">Excluir</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+  </section>
+
+</div>
+{% endblock %}

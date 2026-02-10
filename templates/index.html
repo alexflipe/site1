@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ home.title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>{{ home.title }}</h1>
+  {% if home.subtitle %}
+    <p class="subtitle">{{ home.subtitle }}</p>
+  {% endif %}
+
+  <div class="button-grid">
+    {% for btn in home.buttons %}
+      <a class="big-button" href="{{ btn.url }}" target="_blank">
+        {{ btn.label }}
+      </a>
+    {% else %}
+      <p>Nenhum botão configurado ainda. Vá em <strong>Admin</strong> para criar.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

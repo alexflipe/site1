@@ -1,0 +1,46 @@
+{
+  "title": "Alex",
+  "subtitle": "Bem Vindo ao meu Site",
+  "buttons": [
+    {
+      "id": 1,
+      "label": "Proxmox",
+      "url": "https://proxmox.alexalvess.com/#v1:0:18:4:::::::"
+    },
+    {
+      "id": 2,
+      "label": "Casa",
+      "url": "https://casa.alexalvess.com"
+    },
+    {
+      "id": 3,
+      "label": "PC Linux",
+      "url": "https://proxmox.alexalvess.com/api2/json/access/ticket?username=root@pam!console&password=65496f5e-5a3d-4463-9844-46c2f7885045"
+    },
+    {
+      "id": 4,
+      "label": "Arquivo",
+      "url": "https://armazenamento.alexalvess.com/login?redirect=/files/"
+    },
+    {
+      "id": 5,
+      "label": "GPT",
+      "url": "https://chatgpt.com/"
+    },
+    {
+      "id": 6,
+      "label": "amazon ie",
+      "url": "https://www.amazon.ie/"
+    },
+    {
+      "id": 7,
+      "label": "Foto AI",
+      "url": "https://ia.alexalvess.com/"
+    },
+    {
+      "id": 8,
+      "label": "PC",
+      "url": "https://pc.alexalvess.com/guacamole/"
+    }
+  ]
+}

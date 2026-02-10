@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Editar Nota{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Editar Nota</h1>
+
+  <form method="post" class="form">
+    <label>Assunto:
+      <input type="text" name="subject" value="{{ note.subject }}" required>
+    </label>
+
+    <label>Texto:
+      <textarea name="text" rows="6" required>{{ note.text }}</textarea>
+    </label>
+
+    <button class="btn-primary">Salvar</button>
+    <a href="{{ url_for('notes') }}" class="btn-secondary">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

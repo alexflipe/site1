@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Notas{% endblock %}
+
+{% block content %}
+
+<section class="card">
+  <h1>Nova Nota</h1>
+
+  <form method="post" class="form">
+    <label>Assunto:
+      <input type="text" name="subject" required>
+    </label>
+
+    <label>Texto:
+      <textarea name="text" rows="5" required></textarea>
+    </label>
+
+    <button class="btn-primary">Salvar</button>
+  </form>
+</section>
+
+
+<section class="card">
+  <h1>Notas Salvas</h1>
+
+  <ul class="notes-list">
+
+    {% for note in notes %}
+    <li class="note-item">
+      <h3>{{ note.subject }}</h3>
+      <small>{{ note.created_at }}</small>
+      <p>{{ note.text }}</p>
+
+      <div style="display:flex; gap:10px;">
+        <a href="{{ url_for('edit_note', note_id=note.id) }}" class="btn-secondary">Editar</a>
+
+        <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}"
+          onsubmit="return confirm('Apagar?');">
+          <button class="btn-danger">Apagar</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+
+  </ul>
+</section>
+
+{% endblock %}
